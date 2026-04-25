@@ -10,7 +10,7 @@ export async function GET(){
 
 
 export async function POST(request:Request){
-    const{type,role,level, techstack,amount,userid}= await request.json();
+    const{type,role,level, techstack,amount,userid,questions:frontendQuestions=[]}= await request.json();
 
     try{
         const {text:questions }= await generateText({
@@ -35,7 +35,7 @@ export async function POST(request:Request){
         const interview={
             role,type,level,
             techstack:techstack.split(','),
-            questions: JSON.parse(questions),
+            questions: frontendQuestions.length>0 ?frontendQuestions: JSON.parse(questions),
             userId: userid,
             finalized: true,
             coverImage: getRandomInterviewCover(),
